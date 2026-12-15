@@ -32,8 +32,8 @@
     <header class="wrap">
       <a class="brand" href="#top"><img src="assets/kepler.png" width="36" height="36" alt="" />Kepler</a>
       <nav id="menu">
-        <a href="#tour">Product tour</a><a href="#features">Features</a><a href="#logs">Rich logs</a
-        ><a href="#faq">FAQ</a>
+        <a href="#tour">Product tour</a><a href="#features">Features</a><a href="#logs">Rich logs</a>
+        <a href="#mcp">MCP</a>
       </nav>
       <div class="right">
         <a class="support" href="#support"><b data-icon="coffee"></b>Support</a>
@@ -64,6 +64,30 @@
       </section>
       <section id="tour" class="wrap" aria-label="Product tour"></section>
       <section id="logs" class="wrap"></section>
+      <section id="mcp" class="wrap" aria-labelledby="mcp-title">
+        <div>
+          <div class="eyebrow">AI assistants · MCP</div>
+          <h2 id="mcp-title">Spend fewer tokens on cluster data.</h2>
+          <p>
+            An assistant using <code>kubectl</code> can fill its context window with long lists and YAML.
+            Kepler’s MCP server analyzes workloads locally and sends your assistant just the findings it asks
+            for.
+          </p>
+          <a href="#tour" data-page="AI Assistants">See assistant controls <b data-icon="arrow-right"></b></a>
+        </div>
+        <figure>
+          <div class="eyebrow">Example workload review</div>
+          <blockquote>
+            “Which workloads are staying above their minimum replica count because of memory usage?”
+          </blockquote>
+          <div class="workload-map" aria-hidden="true"></div>
+          <p>Kepler checked 87 workloads and returned the 15 matches in one MCP call.</p>
+          <figcaption>
+            2,633 tokens in the tool response on a sample cluster, measured with cl100k_base. Total chat usage
+            varies by model and prompt.
+          </figcaption>
+        </figure>
+      </section>
       <section id="features" class="wrap"></section>
       <section id="faq" class="wrap"></section>
       <section id="support" class="wrap"></section>

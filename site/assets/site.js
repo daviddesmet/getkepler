@@ -74,6 +74,10 @@ const questions = [
     "The overview works with the Kubernetes API. Metrics Server adds live CPU and memory. Prometheus provides history. Traffic uses Hubble, Istio, Beyla, or Caretta, with guided setup for Beyla.",
   ],
   [
+    "How does Kepler help an AI assistant use fewer tokens?",
+    "Kepler filters Kubernetes data before it reaches the model. For example, an assistant can ask for workloads missing readiness probes in one focused query. With kubectl, it might read every deployment’s YAML to find the same answer. Savings depend on the question, the cluster and how precisely the assistant filters its commands.",
+  ],
+  [
     "Can I use my own AI assistant?",
     "Yes. Connect an MCP client and select which clusters it may access. Production access has additional controls. The assistant can only use shared, connected clusters while Kepler is open.",
   ],
@@ -85,7 +89,14 @@ document.querySelector("#support").innerHTML =
   <a class="btn" href="https://www.buymeacoffee.com/daviddesmet">${icon("coffee")} Buy me a coffee ${icon("arrow-up-right")}</a>`;
 document.querySelector("footer").innerHTML =
   `<a href="#top">↑ &nbsp; Kepler</a><a href="${latest}">Releases</a>
-  <a href="${repository}/issues">Report an issue</a><span>© 2026 David De Smet</span><a href="assets/NOTICE.txt">Credits</a>`;
+  <a href="#faq">FAQ</a><a href="${repository}/issues">Report an issue</a><span>© 2026 David De Smet</span><a href="assets/NOTICE.txt">Credits</a>`;
+// A schematic of the sample result, with one dot per workload.
+const workloadMap = document.querySelector(".workload-map");
+if (workloadMap) {
+  workloadMap.innerHTML = Array.from({ length: 87 }, (_, i) =>
+    (i * 37) % 87 < 15 ? '<i class="match"></i>' : "<i></i>",
+  ).join("");
+}
 setupTour();
 setupLogs();
 setupFeatures();

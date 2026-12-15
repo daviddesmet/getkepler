@@ -74,8 +74,8 @@ const tourViews = {
   ],
   "AI Assistants": [
     "assistants",
-    "Choose what an assistant can access",
-    "Connect your MCP client and set access per cluster. Here, an assistant can read staging and needs approval to make changes.",
+    "Give your assistant focused answers",
+    "Kepler’s MCP server can save tokens by filtering cluster data locally. Here, the assistant can read staging and needs approval to make changes.",
   ],
   Appearance: [
     "appearance",

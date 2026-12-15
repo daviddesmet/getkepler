@@ -70,6 +70,12 @@ async function verify(browser) {
   await click(".log-frame");
   await page.locator("dialog img").evaluate((img) => img.decode());
   await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".workload-map i").count(), 87);
+  assert.equal(await page.locator(".workload-map .match").count(), 15);
+  await click("#mcp [data-page]");
+  assert.equal(await page.locator(".switcher select").inputValue(), "AI Assistants");
+  await page.locator("#features input").fill("tokens");
+  assert.match(await page.locator("#features .index-grid").innerText(), /AI assistants and MCP/);
   await page.locator("#features input").fill("opencost");
   assert.equal(await page.locator("#features details").count(), 1);
   await click("#features details a");
@@ -93,7 +99,7 @@ async function verify(browser) {
       [
         document.documentElement,
         ...document.querySelectorAll(
-          ".actions,.tour-bar,.log-controls,.switcher,.caption,header,footer,dialog,.installer",
+          ".actions,#mcp,#mcp figure,.tour-bar,.log-controls,.switcher,.caption,header,footer,dialog,.installer",
         ),
       ]
         .filter((el) => el.scrollWidth > el.clientWidth + 2)

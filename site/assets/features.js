@@ -147,6 +147,7 @@ const catalog = [
     "AI assistants and MCP",
     "AI Assistants",
     [
+      "Use fewer tokens by asking Kepler’s MCP server for specific findings. An assistant can skip reading pages of raw kubectl output and request more detail when needed.",
       "Share selected clusters with a Model Context Protocol client like Claude Code. Secret values require a separate opt-in with Full access.",
       "Review requests, limits, probes, rollout settings, autoscaling, disruption budgets, and memory pressure in one workload report.",
       "Choose read access, approval for changes, or full access. Set separate access for production.",
