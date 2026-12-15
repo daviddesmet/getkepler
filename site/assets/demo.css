@@ -1,0 +1,261 @@
+#tour {
+  position: relative;
+  width: min(84%, 1120px);
+}
+.screens {
+  position: relative;
+  border-radius: var(--radius);
+  box-shadow:
+    0 22px 64px #0002,
+    0 0 0 1px var(--border);
+  overflow: hidden;
+  --split: 50%;
+}
+.orbit .screens {
+  box-shadow:
+    0 0 0 1px #899ad4,
+    0 0 0 6px #bccaff19,
+    0 30px 80px #0006,
+    0 0 80px #466bff45;
+}
+.shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1244/720;
+  cursor: zoom-in;
+}
+.shot:focus-visible {
+  outline-offset: -4px;
+}
+.capture,
+.capture img,
+.capture video,
+.screens input {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.capture video {
+  left: auto;
+  width: 81.35%;
+  object-fit: fill;
+  opacity: 0;
+}
+.capture video.loaded {
+  opacity: 1;
+}
+.capture + .capture {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.screens input {
+  opacity: 0;
+  margin: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.screens input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+}
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background: #7390ff;
+  box-shadow: 0 0 8px #0005;
+  transform: translateX(-50%);
+}
+.divider svg.ico {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #385bfa;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  box-shadow: 0 2px 18px #17264555;
+}
+.screens:has(input:focus-visible) .divider svg {
+  outline: 4px solid #ffa437;
+}
+[hidden] {
+  display: none !important;
+}
+.tour-bar,
+.switcher,
+.modes,
+.tour-bar button,
+.caption {
+  display: flex;
+  align-items: center;
+}
+.tour-bar {
+  gap: 12px;
+  margin: 28px auto 0;
+  position: relative;
+}
+.tour-bar button,
+.tour-bar select,
+.caption select {
+  font-weight: 550;
+  font-size: 14px;
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 8px;
+  justify-content: center;
+  gap: 7px;
+}
+.tour-bar button,
+.tour-bar select,
+.caption select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  cursor: pointer;
+}
+.switcher,
+.modes {
+  gap: 5px;
+}
+.modes {
+  margin-left: auto;
+}
+.modes button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.tour-bar button:hover,
+.tour-bar select:hover {
+  border-color: var(--accent);
+}
+.caption {
+  margin-top: 28px;
+  gap: 32px;
+  align-items: start;
+  border-top: 1px solid var(--border);
+  padding-top: 26px;
+}
+.caption .eyebrow {
+  margin-top: 7px;
+  white-space: pre;
+}
+.caption h3 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.caption p {
+  margin-top: 5px;
+  line-height: 1.6;
+  max-width: 655px;
+  min-height: 3.2em;
+}
+.caption label {
+  font-size: 13px;
+  margin-left: auto;
+  color: var(--muted);
+}
+.caption select {
+  display: block;
+  margin-top: 4px;
+}
+dialog.viewer {
+  width: min(98vw, 152vh);
+  max-width: 98vw;
+  max-height: 98dvh;
+  padding: 0 12px 12px;
+}
+dialog.viewer h2 {
+  font-size: 17px;
+  margin: 0;
+  padding: 17px 42px 17px 5px;
+  letter-spacing: -0.02em;
+}
+dialog.viewer .close {
+  top: 7px;
+  right: 12px;
+}
+.viewer .screens {
+  box-shadow: none;
+}
+.zoom-pane {
+  overflow: auto;
+  max-height: calc(98dvh - 74px);
+}
+.zoom-pane img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+}
+.zoom-pane img.magnified {
+  width: auto;
+  max-width: none;
+  cursor: zoom-out;
+}
+.viewer .magnifier {
+  overflow: auto;
+}
+@media (max-width: 900px) {
+  #tour {
+    width: 92%;
+  }
+  .caption {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .caption label {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 0;
+  }
+  .tour-bar {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .tour-bar button,
+  .tour-bar select {
+    padding: 0 9px;
+    font-size: 13px;
+    height: 40px;
+  }
+}
+@media (max-width: 735px) {
+  .tour-bar {
+    flex-wrap: wrap;
+    margin-top: 22px;
+    gap: 10px 5px;
+  }
+  .switcher {
+    flex: 1;
+    min-width: 0;
+  }
+  .switcher select {
+    min-width: 0;
+    flex: 1;
+    width: 0;
+  }
+  .modes {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .modes button {
+    flex: 1;
+  }
+  .zoom-pane img {
+    width: 900px;
+  }
+  .viewer .magnifier .screens {
+    min-width: 750px;
+  }
+}

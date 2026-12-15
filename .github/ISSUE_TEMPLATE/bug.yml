@@ -1,0 +1,26 @@
+name: Bug report
+description: Tell us what went wrong in Kepler or on the website.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove credentials, kubeconfigs, cluster names, private URLs and sensitive workload data from text, screenshots and logs.
+  - type: input
+    id: version
+    attributes:
+      label: Kepler version and operating system
+      placeholder: Kepler 0.11.0, macOS on Apple silicon
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Include the steps, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional context
+      description: If relevant, include Kubernetes version, distribution and redacted error messages.

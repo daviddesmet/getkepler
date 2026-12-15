@@ -1,0 +1,15 @@
+name: Feature request
+description: Suggest an improvement to Kepler.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task and where you get stuck. Keep private cluster details out of this public issue.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How could Kepler help?
+      description: Share your preferred workflow or an example.

@@ -1,0 +1,8 @@
+# Release uploads stay on the maintainer's machine.
+/.release/
+*.dmg
+*.exe
+*.AppImage
+*.deb
+.DS_Store
+node_modules/
