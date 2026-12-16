@@ -1,26 +1,68 @@
 name: Bug report
-description: Tell us what went wrong in Kepler or on the website.
+description: Report a crash, a freeze, or something that didn’t work as expected.
+labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Issues are public. Remove credentials, kubeconfigs, cluster names, private URLs and sensitive workload data from text, screenshots and logs.
+        Kepler sends no telemetry or automatic crash reports. What you share here helps me reproduce the problem.
+        **This report is public.** Remove credentials, kubeconfigs, personal details, internal URLs, and cluster or workload identifiers from text and images. Never attach entire logs or crash dumps.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      options:
+        - The app crashed or closed unexpectedly
+        - The app froze or became slow
+        - A feature didn’t work as expected
+        - Installation or startup failed
+        - A website or download link is broken
+        - Something else
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
       label: Kepler version and operating system
-      placeholder: Kepler 0.11.0, macOS on Apple silicon
+      description: Use Settings → About → Copy version. Add your OS version and processor if known. For website issues, give your browser and OS instead.
+      placeholder: Kepler 0.11.0, macOS 15.5, Apple silicon
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: How can we reproduce this?
-      description: Include the steps, what you expected and what happened instead.
+      label: What were you doing when it happened?
+      description: List the steps in order. If it happened only once, describe the last action you remember.
+      placeholder: |
+        1. Open a cluster
+        2. Select a deployment
+        3. Open its logs
     validations:
       required: true
   - type: textarea
-    id: details
+    id: outcome
     attributes:
-      label: Additional context
-      description: If relevant, include Kubernetes version, distribution and redacted error messages.
+      label: What did you expect, and what happened instead?
+      description: Include any visible error message after removing sensitive details.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+        - Unsure
+  - type: textarea
+    id: environment
+    attributes:
+      label: Relevant setup
+      description: If relevant, include your Kubernetes version and distribution, installation format, enabled integrations, or the last Kepler version that worked.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted log excerpt
+      description: In Settings → Logs → Log file, choose Show. Paste only a few relevant lines around the incident. Leave this blank if you’re unsure what’s safe.
+      render: text

@@ -80,8 +80,22 @@ async function verify(browser) {
   assert.equal(await page.locator("#features details").count(), 1);
   await click("#features details a");
   assert.equal(await page.locator(".switcher select").inputValue(), "Cost");
-  await click("[data-download]");
   const repo = "https://github.com/daviddesmet/getkepler";
+  await click('footer [href="#coming-soon"]');
+  assert.deepEqual(await page.locator("#coming-soon h3").allTextContents(), ["Argo CD", "Team Collab"]);
+  assert.match(await page.locator("#coming-soon article").last().innerText(), /private in your cluster/);
+  for (const [id, template] of [
+    ["coming-soon", "feature"],
+    ["faq", "bug"],
+  ]) {
+    const link = page.locator(`#${id} a.feedback`);
+    assert.equal(await link.getAttribute("href"), `${repo}/issues/new?template=${template}.yml`);
+  }
+  const privacy = page.locator("#faq details").filter({ hasText: "Does Kepler collect my data?" });
+  await privacy.locator("summary").click();
+  assert(await privacy.locator("p").isVisible());
+  assert.match(await privacy.innerText(), /usage telemetry, and crash reports/);
+  await click("[data-download]");
   const latest = repo + "/releases/latest";
   const links = await page.locator("dialog a").evaluateAll((anchors) => anchors.map((a) => a.href));
   assert.deepEqual(links, [
@@ -99,7 +113,7 @@ async function verify(browser) {
       [
         document.documentElement,
         ...document.querySelectorAll(
-          ".actions,#mcp,#mcp figure,.tour-bar,.log-controls,.switcher,.caption,header,footer,dialog,.installer",
+          ".actions,#mcp,#mcp figure,.roadmap,.roadmap article,#faq,.questions,.tour-bar,.log-controls,.switcher,.caption,header,footer,dialog,.installer",
         ),
       ]
         .filter((el) => el.scrollWidth > el.clientWidth + 2)

@@ -1,15 +1,33 @@
 name: Feature request
-description: Suggest an improvement to Kepler.
+description: Describe a task Kepler could make easier.
+labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Kepler doesn’t collect usage telemetry, so a concrete example helps me understand how you work.
+        **This request is public.** Use sample names and data. Remove private details, credentials, and internal URLs from examples and screenshots.
   - type: textarea
     id: workflow
     attributes:
       label: What are you trying to do?
-      description: Describe the task and where you get stuck. Keep private cluster details out of this public issue.
+      description: Describe the task, where you get stuck, and how often it comes up.
     validations:
       required: true
   - type: textarea
-    id: suggestion
+    id: outcome
     attributes:
-      label: How could Kepler help?
-      description: Share your preferred workflow or an example.
+      label: What would a good result look like?
+      description: Describe what you’d like to see or do in Kepler. A specific example is helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle this today?
+      description: Mention any manual steps, other tools, or workarounds and what makes them difficult.
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else I should consider?
+      description: Include relevant integrations, platform constraints, or a sketch using sample data.

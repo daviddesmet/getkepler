@@ -351,6 +351,7 @@ header .btn {
 #logs,
 #mcp,
 #features,
+#coming-soon,
 #faq,
 #support {
   margin-top: clamp(95px, 10vw, 162px);
@@ -361,8 +362,61 @@ header .btn {
   justify-content: space-between;
   gap: 48px;
 }
-#faq > div {
+.faq-intro {
+  max-width: 340px;
+}
+.faq-intro p {
+  margin: 22px 0 16px;
+  font-size: 16px;
+}
+.questions {
   width: 63%;
+}
+.feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 550;
+}
+.feedback:hover {
+  color: var(--fg);
+}
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.roadmap article {
+  --tint: #97baff;
+  padding: clamp(24px, 3vw, 42px);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at top left, color-mix(in srgb, var(--tint) 13%, transparent), transparent 70%),
+    var(--panel);
+}
+.roadmap article + article {
+  --tint: #8be6d6;
+}
+.roadmap svg {
+  width: 34px;
+  height: 34px;
+  stroke: var(--tint);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.roadmap h3 {
+  font-size: clamp(26px, 2.3vw, 34px);
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+.roadmap p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 details {
   border-top: 1px solid var(--border);
@@ -381,6 +435,9 @@ summary {
   letter-spacing: -0.02em;
   padding: 23px 0;
   font-size: 18px;
+}
+.questions summary {
+  padding-right: 6px;
 }
 summary::-webkit-details-marker {
   display: none;
@@ -535,7 +592,10 @@ dialog .btn {
     align-items: flex-start;
     gap: 28px;
   }
-  #faq > div {
+  .faq-intro {
+    max-width: 540px;
+  }
+  .questions {
     width: 100%;
   }
 }
@@ -754,6 +814,10 @@ dialog .btn {
   }
 }
 @media (max-width: 735px) {
+  .roadmap {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
   .feature-title {
     flex-direction: column;
     align-items: stretch;
