@@ -50,9 +50,9 @@ document.querySelectorAll("[data-download]").forEach(
 document.querySelectorAll("[data-news]").forEach(
   (btn) =>
     (btn.onclick = () => {
-      showDialog(`<div class="eyebrow">Kepler v0.11.0</div><h2 id="dialog-title">Workload reviews</h2>
-    <p>Ask your MCP assistant which workloads are missing probes, running close to a memory limit, or likely to add too many pods during a rollout.</p>
-    <a class="btn" data-page="AI Assistants" href="#tour">See assistant access ${icon("arrow-right")}</a>`);
+      showDialog(`<div class="eyebrow">Kepler v0.12.0</div><h2 id="dialog-title">Large clusters open faster and use far less memory</h2>
+    <p>Kepler now keeps cluster data in a much lighter form. On the two large clusters we tested, the main window used 69% and 81% less memory with the cluster open, and opening one took less than half the processor time.</p>
+    <a class="btn" href="https://github.com/daviddesmet/getkepler/releases/tag/v0.12.0">Full release notes ${icon("arrow-up-right")}</a>`);
       dialog.querySelector("a").onclick = () => dialog.close();
     }),
 );
